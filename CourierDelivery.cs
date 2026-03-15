@@ -18,8 +18,18 @@ public class CourierDelivery
 
     public static void Run()
     {
-        var courier = new CourierDelivery(5.0, 100);
-        Console.WriteLine($"Courier weight: {courier.PackageWeightKg}kg, Distance: {courier.DistanceKm}km");
-        Console.WriteLine($"Total Delivery Charge: ${courier.CalculateCharge()}");
+        Console.WriteLine("--- Courier Delivery Charge System ---");
+        Console.Write("Enter Package Weight (kg): ");
+        double.TryParse(Console.ReadLine(), out double weight);
+        Console.Write("Enter Distance (km): ");
+        double.TryParse(Console.ReadLine(), out double distance);
+
+        var courier = new CourierDelivery(weight, distance);
+
+        Console.WriteLine($"\n--- Delivery Charges ---");
+        Console.WriteLine($"Package Weight    : {courier.PackageWeightKg} kg");
+        Console.WriteLine($"Distance          : {courier.DistanceKm} km");
+        Console.WriteLine($"Rate              : Rs.2.5/kg + Rs.0.5/km");
+        Console.WriteLine($"Total Charge      : Rs.{courier.CalculateCharge():F2}");
     }
 }

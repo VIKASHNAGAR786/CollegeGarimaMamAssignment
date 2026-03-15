@@ -24,8 +24,28 @@ public class HotelBooking
 
     public static void Run()
     {
-        var booking = new HotelBooking("Bob Smith", 101, "Suite", 3, 200);
-        double total = booking.CalculateFinalCharges(50); // $50 room service
-        Console.WriteLine($"Guest: {booking.GuestName}, Total Bill: ${total}");
+        Console.WriteLine("--- Hotel Room Booking System ---");
+        Console.Write("Enter Guest Name: ");
+        string guest = Console.ReadLine() ?? "Guest";
+        Console.Write("Enter Room Number: ");
+        int.TryParse(Console.ReadLine(), out int roomNo);
+        Console.Write("Enter Room Type (Single/Double/Suite): ");
+        string roomType = Console.ReadLine() ?? "Standard";
+        Console.Write("Enter Number of Nights: ");
+        int.TryParse(Console.ReadLine(), out int nights);
+        Console.Write("Enter Cost Per Night (Rs.): ");
+        double.TryParse(Console.ReadLine(), out double costPerNight);
+        Console.Write("Enter Additional Services Cost (Rs.): ");
+        double.TryParse(Console.ReadLine(), out double extras);
+
+        var booking = new HotelBooking(guest, roomNo, roomType, nights, costPerNight);
+        double total = booking.CalculateFinalCharges(extras);
+
+        Console.WriteLine($"\n--- Booking Summary ---");
+        Console.WriteLine($"Guest       : {guest}");
+        Console.WriteLine($"Room        : {roomNo} ({roomType})");
+        Console.WriteLine($"Stay        : {nights} night(s) x Rs.{costPerNight:F2} = Rs.{nights * costPerNight:F2}");
+        Console.WriteLine($"Extra Svcs  : Rs.{extras:F2}");
+        Console.WriteLine($"Total Bill  : Rs.{total:F2}");
     }
 }

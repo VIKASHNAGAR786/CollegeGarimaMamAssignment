@@ -24,10 +24,14 @@ public class RechargeTransaction
 
     public static void Run()
     {
-        var r1 = new RechargeTransaction("9876543210", 600);
-        r1.ProcessBenefits();
+        Console.WriteLine("--- Mobile Recharge Management System ---");
+        Console.Write("Enter Mobile Number: ");
+        string mobile = Console.ReadLine() ?? "0000000000";
+        Console.Write("Enter Recharge Amount (Rs.): ");
+        double.TryParse(Console.ReadLine(), out double amount);
 
-        var r2 = new RechargeTransaction("1234567890", 1200);
-        r2.ProcessBenefits();
+        var r = new RechargeTransaction(mobile, amount);
+        Console.WriteLine();
+        r.ProcessBenefits();
     }
 }

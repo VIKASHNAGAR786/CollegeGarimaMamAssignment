@@ -39,9 +39,27 @@ public class InventoryItem
 
     public static void Run()
     {
-        var item = new InventoryItem(101, "Laptop", 800.00, 10);
-        item.AddStock(5);
-        item.UpdateStockAfterSale(3);
-        Console.WriteLine($"Total Inventory Value: ${item.CalculateTotalValue()}");
+        Console.WriteLine("--- Inventory Management System ---");
+        Console.Write("Enter Product ID: ");
+        int.TryParse(Console.ReadLine(), out int id);
+        Console.Write("Enter Product Name: ");
+        string name = Console.ReadLine() ?? "Product";
+        Console.Write("Enter Price per unit (Rs.): ");
+        double.TryParse(Console.ReadLine(), out double price);
+        Console.Write("Enter Initial Quantity in stock: ");
+        int.TryParse(Console.ReadLine(), out int qty);
+
+        var item = new InventoryItem(id, name, price, qty);
+        Console.WriteLine($"\nProduct '{item.ProductName}' (ID: {item.ProductId}) added. Stock: {qty}, Price: Rs.{item.Price:F2}");
+
+        Console.Write("\nEnter units to add to stock (0 to skip): ");
+        if (int.TryParse(Console.ReadLine(), out int addQty) && addQty > 0)
+            item.AddStock(addQty);
+
+        Console.Write("Enter units sold (0 to skip): ");
+        if (int.TryParse(Console.ReadLine(), out int soldQty) && soldQty > 0)
+            item.UpdateStockAfterSale(soldQty);
+
+        Console.WriteLine($"\nTotal Inventory Value: Rs.{item.CalculateTotalValue():F2}");
     }
 }

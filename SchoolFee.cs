@@ -22,8 +22,23 @@ public class SchoolFee
 
     public static void Run()
     {
-        var sf = new SchoolFee("Leo", 1500, 300, 50);
-        Console.WriteLine($"Student: {sf.StudentName}");
-        Console.WriteLine($"Total Payable Fee: ${sf.CalculateTotalFee()}");
+        Console.WriteLine("--- School Fee Management System ---");
+        Console.Write("Enter Student Name: ");
+        string name = Console.ReadLine() ?? "Student";
+        Console.Write("Enter Tuition Fee (Rs.): ");
+        double.TryParse(Console.ReadLine(), out double tuition);
+        Console.Write("Enter Transport Fee (Rs.): ");
+        double.TryParse(Console.ReadLine(), out double transport);
+        Console.Write("Enter Exam Fee (Rs.): ");
+        double.TryParse(Console.ReadLine(), out double exam);
+
+        var sf = new SchoolFee(name, tuition, transport, exam);
+
+        Console.WriteLine($"\n--- Fee Record ---");
+        Console.WriteLine($"Student Name   : {sf.StudentName}");
+        Console.WriteLine($"Tuition Fee    : Rs.{sf.TuitionFee:F2}");
+        Console.WriteLine($"Transport Fee  : Rs.{sf.TransportFee:F2}");
+        Console.WriteLine($"Exam Fee       : Rs.{sf.ExamFee:F2}");
+        Console.WriteLine($"Total Payable  : Rs.{sf.CalculateTotalFee():F2}");
     }
-}   
+}

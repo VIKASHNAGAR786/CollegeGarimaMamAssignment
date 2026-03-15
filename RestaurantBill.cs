@@ -29,10 +29,26 @@ public class RestaurantBill
 
     public static void Run()
     {
+        Console.WriteLine("--- Restaurant Billing with Multiple Orders ---");
         var bill = new RestaurantBill();
-        bill.AddOrder("Pizza", 12.0, 1);
-        bill.AddOrder("Pasta", 10.0, 2);
-        bill.AddOrder("Coke", 2.0, 3);
+
+        Console.Write("How many dishes to order? ");
+        int.TryParse(Console.ReadLine(), out int count);
+        if (count <= 0) { Console.WriteLine("No dishes entered."); return; }
+
+        for (int i = 1; i <= count; i++)
+        {
+            Console.WriteLine($"\n--- Dish {i} ---");
+            Console.Write("Dish Name: ");
+            string dish = Console.ReadLine() ?? "Dish";
+            Console.Write("Price (Rs.): ");
+            double.TryParse(Console.ReadLine(), out double price);
+            Console.Write("Quantity: ");
+            int.TryParse(Console.ReadLine(), out int qty);
+            bill.AddOrder(dish, price, qty);
+        }
+
+        Console.WriteLine();
         bill.DisplayFinalBill();
     }
 }

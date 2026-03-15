@@ -27,12 +27,27 @@ public class Student
 
     public static void Run()
     {
-        var student = new Student("Alice");
-        var c1 = new Course(1, "C# Programming", 150.00);
-        var c2 = new Course(2, ".NET Basics", 100.00);
+        Console.WriteLine("--- Online Course Enrollment System ---");
+        Console.Write("Enter Student Name: ");
+        string name = Console.ReadLine() ?? "Student";
+        var student = new Student(name);
 
-        student.Enroll(c1);
-        student.Enroll(c2);
-        Console.WriteLine($"Total Course Fees for {student.Name}: ${student.CalculateTotalFees()}");
+        Console.Write("How many courses to enroll in? ");
+        int.TryParse(Console.ReadLine(), out int courseCount);
+        if (courseCount <= 0) { Console.WriteLine("No courses entered."); return; }
+
+        for (int i = 1; i <= courseCount; i++)
+        {
+            Console.WriteLine($"\n--- Course {i} ---");
+            Console.Write("Course ID: ");
+            int.TryParse(Console.ReadLine(), out int cid);
+            Console.Write("Course Title: ");
+            string title = Console.ReadLine() ?? "Course";
+            Console.Write("Course Fee (Rs.): ");
+            double.TryParse(Console.ReadLine(), out double fee);
+            student.Enroll(new Course(cid, title, fee));
+        }
+
+        Console.WriteLine($"\nTotal Course Fees for {student.Name}: Rs.{student.CalculateTotalFees():F2}");
     }
 }

@@ -25,7 +25,19 @@ public class StudentResult
 
     public static void Run()
     {
-        var result = new StudentResult("Grace", 85, 90, 78, 88, 76);
+        Console.WriteLine("--- Student Grade Processing System ---");
+        Console.Write("Enter Student Name: ");
+        string name = Console.ReadLine() ?? "Student";
+
+        int[] marks = new int[5];
+        string[] subjects = { "Subject 1", "Subject 2", "Subject 3", "Subject 4", "Subject 5" };
+        for (int i = 0; i < 5; i++)
+        {
+            Console.Write($"Enter marks for {subjects[i]} (out of 100): ");
+            int.TryParse(Console.ReadLine(), out marks[i]);
+        }
+
+        var result = new StudentResult(name, marks[0], marks[1], marks[2], marks[3], marks[4]);
         result.DisplayResult();
     }
 }

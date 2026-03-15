@@ -22,7 +22,22 @@ public class ParkingRecord
 
     public static void Run()
     {
-        var p = new ParkingRecord("AB-1234", DateTime.Now.AddHours(-3.5), DateTime.Now);
-        Console.WriteLine($"Vehicle: {p.VehicleNumber}, Total Parking Fee: ${p.CalculateFee()}");
+        Console.WriteLine("--- Parking Management System ---");
+        Console.Write("Enter Vehicle Number: ");
+        string vehicle = Console.ReadLine() ?? "UNKNOWN";
+        Console.Write("Enter parking duration (hours, e.g. 2.5): ");
+        double.TryParse(Console.ReadLine(), out double hours);
+
+        DateTime entry = DateTime.Now.AddHours(-hours);
+        DateTime exit = DateTime.Now;
+
+        var p = new ParkingRecord(vehicle, entry, exit);
+
+        Console.WriteLine($"\n--- Parking Receipt ---");
+        Console.WriteLine($"Vehicle       : {p.VehicleNumber}");
+        Console.WriteLine($"Entry Time    : {p.EntryTime:hh:mm tt}");
+        Console.WriteLine($"Exit Time     : {p.ExitTime:hh:mm tt}");
+        Console.WriteLine($"Duration      : {hours} hour(s)");
+        Console.WriteLine($"Parking Fee   : Rs.{p.CalculateFee():F2} (Rs.5/hr, rounded up)");
     }
 }

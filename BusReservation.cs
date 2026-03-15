@@ -22,8 +22,23 @@ public class BusReservation
 
     public static void Run()
     {
-        var ticket = new BusReservation("Eve", "BUS123", 150, 1.5);
-        Console.WriteLine($"Passenger: {ticket.PassengerName}, Bus: {ticket.BusNumber}");
-        Console.WriteLine($"Total Fare: ${ticket.CalculateFare()}");
+        Console.WriteLine("--- Bus Reservation System ---");
+        Console.Write("Enter Passenger Name: ");
+        string name = Console.ReadLine() ?? "Passenger";
+        Console.Write("Enter Bus Number: ");
+        string busNo = Console.ReadLine() ?? "BUS001";
+        Console.Write("Enter Distance (km): ");
+        double.TryParse(Console.ReadLine(), out double distance);
+        Console.Write("Enter Fare per km (Rs.): ");
+        double.TryParse(Console.ReadLine(), out double fare);
+
+        var ticket = new BusReservation(name, busNo, distance, fare);
+
+        Console.WriteLine($"\n--- Booking Details ---");
+        Console.WriteLine($"Passenger  : {ticket.PassengerName}");
+        Console.WriteLine($"Bus Number : {ticket.BusNumber}");
+        Console.WriteLine($"Distance   : {ticket.Distance} km");
+        Console.WriteLine($"Fare/km    : Rs.{ticket.FarePerKm:F2}");
+        Console.WriteLine($"Total Fare : Rs.{ticket.CalculateFare():F2}");
     }
 }

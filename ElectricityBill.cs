@@ -20,8 +20,18 @@ public class ElectricityBill
 
     public static void Run()
     {
-        var bill = new ElectricityBill("ELEC123", 250);
-        Console.WriteLine($"Consumer ID: {bill.ConsumerId}");
-        Console.WriteLine($"Total Electricity Bill (250 units): ${bill.CalculateBill()}");
+        Console.WriteLine("--- Electricity Billing System ---");
+        Console.Write("Enter Consumer ID: ");
+        string id = Console.ReadLine() ?? "CONS001";
+        Console.Write("Enter Units Consumed: ");
+        int.TryParse(Console.ReadLine(), out int units);
+
+        var bill = new ElectricityBill(id, units);
+
+        Console.WriteLine($"\n--- Electricity Bill ---");
+        Console.WriteLine($"Consumer ID     : {bill.ConsumerId}");
+        Console.WriteLine($"Units Consumed  : {bill.UnitsConsumed}");
+        Console.WriteLine($"Slab Rates      : 0-100 units @ Rs.1.5, 101-300 @ Rs.2.0, >300 @ Rs.3.0");
+        Console.WriteLine($"Total Bill      : Rs.{bill.CalculateBill():F2}");
     }
 }

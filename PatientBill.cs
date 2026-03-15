@@ -22,8 +22,23 @@ public class PatientBill
 
     public static void Run()
     {
-        var pb = new PatientBill("Jack", 100, 200, 500);
-        Console.WriteLine($"Patient: {pb.PatientName}");
-        Console.WriteLine($"Total Medical Bill: ${pb.CalculateTotal()}");
+        Console.WriteLine("--- Hospital Patient Billing System ---");
+        Console.Write("Enter Patient Name: ");
+        string name = Console.ReadLine() ?? "Patient";
+        Console.Write("Enter Consultation Fee (Rs.): ");
+        double.TryParse(Console.ReadLine(), out double consult);
+        Console.Write("Enter Medicine Charges (Rs.): ");
+        double.TryParse(Console.ReadLine(), out double medicine);
+        Console.Write("Enter Room Charges (Rs.): ");
+        double.TryParse(Console.ReadLine(), out double room);
+
+        var pb = new PatientBill(name, consult, medicine, room);
+
+        Console.WriteLine($"\n--- Patient Bill ---");
+        Console.WriteLine($"Patient Name      : {pb.PatientName}");
+        Console.WriteLine($"Consultation Fee  : Rs.{pb.ConsultationFee:F2}");
+        Console.WriteLine($"Medicine Charges  : Rs.{pb.MedicineCharges:F2}");
+        Console.WriteLine($"Room Charges      : Rs.{pb.RoomCharges:F2}");
+        Console.WriteLine($"Total Medical Bill: Rs.{pb.CalculateTotal():F2}");
     }
 }

@@ -23,8 +23,26 @@ public class GymSubscription
 
     public static void Run()
     {
-        var gym = new GymSubscription("Karen", 50, 12);
-        Console.WriteLine($"Gym Member: {gym.MemberName}");
-        Console.WriteLine($"Total Cost (discounted): ${gym.CalculateCost()}");
+        Console.WriteLine("--- Gym Membership Management System ---");
+        Console.Write("Enter Member Name: ");
+        string name = Console.ReadLine() ?? "Member";
+        Console.Write("Enter Monthly Fee (Rs.): ");
+        double.TryParse(Console.ReadLine(), out double fee);
+        Console.Write("Enter Membership Duration (months): ");
+        int.TryParse(Console.ReadLine(), out int months);
+
+        var gym = new GymSubscription(name, fee, months);
+        double cost = gym.CalculateCost();
+
+        Console.WriteLine($"\n--- Gym Subscription ---");
+        Console.WriteLine($"Member   : {gym.MemberName}");
+        Console.WriteLine($"Duration : {months} month(s) x Rs.{fee:F2}/month = Rs.{fee * months:F2}");
+        if (months >= 12)
+            Console.WriteLine($"Discount : 20% applied (annual membership)");
+        else if (months >= 6)
+            Console.WriteLine($"Discount : 10% applied (6-month membership)");
+        else
+            Console.WriteLine($"Discount : None");
+        Console.WriteLine($"Total Cost: Rs.{cost:F2}");
     }
 }

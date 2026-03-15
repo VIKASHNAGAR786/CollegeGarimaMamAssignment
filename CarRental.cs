@@ -24,8 +24,26 @@ public class CarRental
 
     public static void Run()
     {
-        var rental = new CarRental("Hank", "Sedan", 10, 50);
-        Console.WriteLine($"Customer: {rental.CustomerName} rented {rental.CarModel}");
-        Console.WriteLine($"Total Rent (discount applied): ${rental.CalculateRent()}");
+        Console.WriteLine("--- Car Rental Management System ---");
+        Console.Write("Enter Customer Name: ");
+        string name = Console.ReadLine() ?? "Customer";
+        Console.Write("Enter Car Model: ");
+        string model = Console.ReadLine() ?? "Car";
+        Console.Write("Enter Rental Days: ");
+        int.TryParse(Console.ReadLine(), out int days);
+        Console.Write("Enter Rent per Day (Rs.): ");
+        double.TryParse(Console.ReadLine(), out double rent);
+
+        var rental = new CarRental(name, model, days, rent);
+        double baseTotal = days * rent;
+        double total = rental.CalculateRent();
+
+        Console.WriteLine($"\n--- Rental Summary ---");
+        Console.WriteLine($"Customer    : {rental.CustomerName}");
+        Console.WriteLine($"Car Model   : {rental.CarModel}");
+        Console.WriteLine($"Duration    : {days} day(s) x Rs.{rent:F2}/day = Rs.{baseTotal:F2}");
+        if (days > 7)
+            Console.WriteLine($"Discount    : 10% applied (rental > 7 days)");
+        Console.WriteLine($"Total Rent  : Rs.{total:F2}");
     }
 }
