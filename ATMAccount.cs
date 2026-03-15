@@ -34,6 +34,7 @@ public class ATMAccount
             Console.WriteLine("Insufficient funds!");
             return;
         }
+
         balance -= amount;
         history.Add($"Withdrew: ${amount}. New Balance: ${balance}");
         Console.WriteLine($"Withdrew ${amount} successfully.");
